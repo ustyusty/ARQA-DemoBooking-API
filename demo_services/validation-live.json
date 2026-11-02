@@ -1,0 +1,66 @@
+{
+  "checked_at": "2026-11-02T17:24:04.087912+07:00",
+  "base_url": "http://127.0.0.1:8091",
+  "checks": [
+    {
+      "path": "/health",
+      "status": 200,
+      "bytes": 74,
+      "sha256": "4cf0300f64caa23cfc2a6546a8f75d09cb8df80cc3da067d9ae5ec62c5e258c5"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 68247,
+      "sha256": "0c283f114963762e27e7559efdccd4d12431f91261d542411994a9354626e4a3"
+    },
+    {
+      "path": "/docs",
+      "status": 200,
+      "bytes": 1038,
+      "sha256": "75a6c956b368cc59513c8cd73d0fc9004a2871c803c35ae2b8bf320769a928ae"
+    },
+    {
+      "path": "/spec",
+      "status": 200,
+      "bytes": 953,
+      "sha256": "dab9cc4b6acff878c43ab326a6f18056c3f5f0d1c37eedfbabbdb80bdccd01de"
+    },
+    {
+      "path": "/spec.yaml",
+      "status": 200,
+      "bytes": 697903,
+      "sha256": "4ac8a111bd6328132f65c1d4c2e4042acd2574cf0eb2d920f668155b5b82fbe6"
+    },
+    {
+      "path": "/spec-3.0.yaml",
+      "status": 200,
+      "bytes": 713268,
+      "sha256": "a8a7f50a797d6e3f4e93de4d4d191b8b087d6b53ac65064ec3606ae9c78d992c"
+    },
+    {
+      "path": "/spec.json",
+      "status": 200,
+      "bytes": 525895,
+      "sha256": "c6e4f9debfcf11f0ca90d582ceb3358df1bebda1c1bd31a6db058c70e54e217b"
+    },
+    {
+      "path": "/openapi.json",
+      "status": 200,
+      "bytes": 727796,
+      "sha256": "2a22990c9a443c5cfbe3fad8c9c767003c39e680983f9440081ce57cb32f4794"
+    },
+    {
+      "path": "/source.zip",
+      "status": 200,
+      "bytes": 28536,
+      "sha256": "d33fa622620271605e5d87e1f3f99928009c8bd869e944b4f0a6b18129879857"
+    },
+    {
+      "path": "/api/v1/bookings/availability",
+      "method": "POST",
+      "status": 201
+    }
+  ],
+  "passed": true
+}

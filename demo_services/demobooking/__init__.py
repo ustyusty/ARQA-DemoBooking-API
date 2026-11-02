@@ -1,0 +1,1 @@
+"""ARQA DemoBooking synthetic service."""

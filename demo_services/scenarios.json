@@ -1,0 +1,2356 @@
+{
+  "title": "ARQA DemoBooking scenarios",
+  "provenance": "authored fixture design, not detector findings",
+  "warning": "Complex schemas may exceed analyzer coverage. This manifest is not a claim of detector recall.",
+  "labels": {
+    "missing_endpoint": "Операция есть только в спецификации",
+    "ghost_endpoint": "Операция есть только в коде",
+    "parameter_drift": "Параметры или media type тела отличаются",
+    "required_drift": "Отличается обязательность",
+    "nullability_drift": "Отличается допустимость null",
+    "type_drift": "Отличается тип, формат или enum",
+    "additive_drift": "В коде добавлено поле или тело",
+    "destructive_drift": "В коде отсутствует поле или тело",
+    "status_code_drift": "Отличаются коды ответа",
+    "complex": "Несколько изменений во вложенных схемах",
+    "control": "Контрольное совпадение"
+  },
+  "cases": [
+    {
+      "id": "DB-001",
+      "category": "parameter_drift",
+      "level": "basic",
+      "method": "POST",
+      "path": "/api/v1/bookings/search",
+      "source": "demobooking/bookings.py",
+      "function": "bookings_search",
+      "spec_pointer": "#/paths/~1api~1v1~1bookings~1search/post",
+      "changes": [
+        {
+          "category": "parameter_drift",
+          "where": "parameters/query",
+          "spec": "campaign отсутствует или переименован",
+          "code": "campaign: str, default=demo"
+        }
+      ],
+      "direction": "request",
+      "source_line": 225
+    },
+    {
+      "id": "DB-002",
+      "category": "required_drift",
+      "level": "basic",
+      "method": "POST",
+      "path": "/api/v1/bookings/create",
+      "source": "demobooking/bookings.py",
+      "function": "bookings_create",
+      "spec_pointer": "#/paths/~1api~1v1~1bookings~1create/post",
+      "changes": [
+        {
+          "category": "required_drift",
+          "where": "#/components/schemas/BookingsCreateRequest/required",
+          "spec": [],
+          "code": [
+            "name"
+          ]
+        }
+      ],
+      "direction": "request",
+      "source_line": 447
+    },
+    {
+      "id": "DB-003",
+      "category": "nullability_drift",
+      "level": "basic",
+      "method": "POST",
+      "path": "/api/v1/bookings/update",
+      "source": "demobooking/bookings.py",
+      "function": "bookings_update",
+      "spec_pointer": "#/paths/~1api~1v1~1bookings~1update/post",
+      "changes": [
+        {
+          "category": "nullability_drift",
+          "where": "#/components/schemas/BookingsUpdateRequest/properties/note",
+          "spec": "string",
+          "code": "string | null"
+        }
+      ],
+      "direction": "request",
+      "source_line": 669
+    },
+    {
+      "id": "DB-004",
+      "category": "type_drift",
+      "level": "basic",
+      "method": "POST",
+      "path": "/api/v1/bookings/quote",
+      "source": "demobooking/bookings.py",
+      "function": "bookings_quote",
+      "spec_pointer": "#/paths/~1api~1v1~1bookings~1quote/post",
+      "changes": [
+        {
+          "category": "type_drift",
+          "where": "#/components/schemas/BookingsQuoteRequest/properties/quantity",
+          "spec": {
+            "type": "string"
+          },
+          "code": {
+            "type": "integer"
+          }
+        }
+      ],
+      "direction": "request",
+      "source_line": 891
+    },
+    {
+      "id": "DB-005",
+      "category": "additive_drift",
+      "level": "basic",
+      "method": "POST",
+      "path": "/api/v1/bookings/confirm",
+      "source": "demobooking/bookings.py",
+      "function": "bookings_confirm",
+      "spec_pointer": "#/paths/~1api~1v1~1bookings~1confirm/post",
+      "changes": [
+        {
+          "category": "additive_drift",
+          "where": "#/components/schemas/BookingsConfirmRequest/properties/supplier_reference",
+          "spec": "absent",
+          "code": "string"
+        }
+      ],
+      "direction": "request",
+      "source_line": 1113
+    },
+    {
+      "id": "DB-006",
+      "category": "destructive_drift",
+      "level": "basic",
+      "method": "POST",
+      "path": "/api/v1/bookings/cancel",
+      "source": "demobooking/bookings.py",
+      "function": "bookings_cancel",
+      "spec_pointer": "#/paths/~1api~1v1~1bookings~1cancel/post",
+      "changes": [
+        {
+          "category": "destructive_drift",
+          "where": "#/components/schemas/BookingsCancelRequest/properties/legacy_code",
+          "spec": "string",
+          "code": "absent"
+        }
+      ],
+      "direction": "request",
+      "source_line": 1335
+    },
+    {
+      "id": "DB-007",
+      "category": "status_code_drift",
+      "level": "basic",
+      "method": "POST",
+      "path": "/api/v1/bookings/availability",
+      "source": "demobooking/bookings.py",
+      "function": "bookings_availability",
+      "spec_pointer": "#/paths/~1api~1v1~1bookings~1availability/post",
+      "changes": [
+        {
+          "category": "status_code_drift",
+          "where": "#/paths/~1api~1v1~1bookings~1availability/post/responses",
+          "spec": [
+            "200",
+            "404",
+            "422"
+          ],
+          "code": [
+            "201",
+            "422"
+          ]
+        }
+      ],
+      "direction": "request",
+      "source_line": 1557
+    },
+    {
+      "id": "DB-008",
+      "category": "complex",
+      "level": "advanced",
+      "method": "POST",
+      "path": "/api/v1/bookings/preview",
+      "source": "demobooking/bookings.py",
+      "function": "bookings_preview",
+      "spec_pointer": "#/paths/~1api~1v1~1bookings~1preview/post",
+      "changes": [
+        {
+          "category": "nullability_drift",
+          "where": "#/components/schemas/BookingsPreviewContact/properties/note",
+          "spec": "string",
+          "code": "string | null"
+        },
+        {
+          "category": "type_drift",
+          "where": "#/components/schemas/BookingsPreviewCardPayment/properties/installments",
+          "spec": "string",
+          "code": "integer"
+        }
+      ],
+      "direction": "request",
+      "source_line": 1779
+    },
+    {
+      "id": "DB-009",
+      "category": "control",
+      "level": "basic",
+      "method": "POST",
+      "path": "/api/v1/bookings/validate",
+      "source": "demobooking/bookings.py",
+      "function": "bookings_validate",
+      "spec_pointer": "#/paths/~1api~1v1~1bookings~1validate/post",
+      "changes": [],
+      "direction": "request",
+      "source_line": 2001
+    },
+    {
+      "id": "DB-010",
+      "category": "ghost_endpoint",
+      "level": "basic",
+      "method": "POST",
+      "path": "/api/v1/bookings/internal-reconcile",
+      "source": "demobooking/bookings.py",
+      "function": "bookings_internal_reconcile",
+      "spec_pointer": null,
+      "changes": [
+        {
+          "category": "ghost_endpoint",
+          "where": "#/paths/~1api~1v1~1bookings~1internal-reconcile/post",
+          "spec": "absent",
+          "code": "POST /api/v1/bookings/internal-reconcile"
+        }
+      ],
+      "direction": "request",
+      "source_line": 2223
+    },
+    {
+      "id": "DB-101",
+      "category": "missing_endpoint",
+      "level": "basic",
+      "method": "GET",
+      "path": "/api/v1/bookings/legacy-export",
+      "source": null,
+      "function": null,
+      "spec_pointer": "#/paths/~1api~1v1~1bookings~1legacy-export/get",
+      "changes": [
+        {
+          "category": "missing_endpoint",
+          "spec": "GET /api/v1/bookings/legacy-export",
+          "code": "absent"
+        }
+      ]
+    },
+    {
+      "id": "DB-011",
+      "category": "parameter_drift",
+      "level": "basic",
+      "method": "POST",
+      "path": "/api/v1/hotels/search",
+      "source": "demobooking/hotels.py",
+      "function": "hotels_search",
+      "spec_pointer": "#/paths/~1api~1v1~1hotels~1search/post",
+      "changes": [
+        {
+          "category": "parameter_drift",
+          "where": "parameters/header",
+          "spec": "campaign отсутствует или переименован",
+          "code": "campaign: str, default=demo"
+        }
+      ],
+      "direction": "response",
+      "source_line": 225
+    },
+    {
+      "id": "DB-012",
+      "category": "required_drift",
+      "level": "basic",
+      "method": "POST",
+      "path": "/api/v1/hotels/create",
+      "source": "demobooking/hotels.py",
+      "function": "hotels_create",
+      "spec_pointer": "#/paths/~1api~1v1~1hotels~1create/post",
+      "changes": [
+        {
+          "category": "required_drift",
+          "where": "#/paths/~1api~1v1~1hotels~1create/post/requestBody/required",
+          "spec": false,
+          "code": true
+        }
+      ],
+      "direction": "response",
+      "source_line": 447
+    },
+    {
+      "id": "DB-013",
+      "category": "nullability_drift",
+      "level": "basic",
+      "method": "POST",
+      "path": "/api/v1/hotels/update",
+      "source": "demobooking/hotels.py",
+      "function": "hotels_update",
+      "spec_pointer": "#/paths/~1api~1v1~1hotels~1update/post",
+      "changes": [
+        {
+          "category": "nullability_drift",
+          "where": "#/components/schemas/HotelsUpdateResponse/properties/note",
+          "spec": "string",
+          "code": "string | null"
+        }
+      ],
+      "direction": "response",
+      "source_line": 669
+    },
+    {
+      "id": "DB-014",
+      "category": "type_drift",
+      "level": "basic",
+      "method": "POST",
+      "path": "/api/v1/hotels/quote",
+      "source": "demobooking/hotels.py",
+      "function": "hotels_quote",
+      "spec_pointer": "#/paths/~1api~1v1~1hotels~1quote/post",
+      "changes": [
+        {
+          "category": "type_drift",
+          "where": "#/components/schemas/HotelsQuoteResponse/properties/start_date",
+          "spec": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "code": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      ],
+      "direction": "response",
+      "source_line": 891
+    },
+    {
+      "id": "DB-015",
+      "category": "additive_drift",
+      "level": "basic",
+      "method": "POST",
+      "path": "/api/v1/hotels/confirm",
+      "source": "demobooking/hotels.py",
+      "function": "hotels_confirm",
+      "spec_pointer": "#/paths/~1api~1v1~1hotels~1confirm/post",
+      "changes": [
+        {
+          "category": "additive_drift",
+          "where": "#/paths/~1api~1v1~1hotels~1confirm/post/requestBody",
+          "spec": "absent",
+          "code": "HotelsConfirmRequest"
+        }
+      ],
+      "direction": "response",
+      "source_line": 1113
+    },
+    {
+      "id": "DB-016",
+      "category": "destructive_drift",
+      "level": "basic",
+      "method": "POST",
+      "path": "/api/v1/hotels/cancel",
+      "source": "demobooking/hotels.py",
+      "function": "hotels_cancel",
+      "spec_pointer": "#/paths/~1api~1v1~1hotels~1cancel/post",
+      "changes": [
+        {
+          "category": "destructive_drift",
+          "where": "#/paths/~1api~1v1~1hotels~1cancel/post/requestBody",
+          "spec": "HotelsCancelRequest",
+          "code": "absent"
+        }
+      ],
+      "direction": "response",
+      "source_line": 1335
+    },
+    {
+      "id": "DB-017",
+      "category": "status_code_drift",
+      "level": "basic",
+      "method": "POST",
+      "path": "/api/v1/hotels/availability",
+      "source": "demobooking/hotels.py",
+      "function": "hotels_availability",
+      "spec_pointer": "#/paths/~1api~1v1~1hotels~1availability/post",
+      "changes": [
+        {
+          "category": "status_code_drift",
+          "where": "#/paths/~1api~1v1~1hotels~1availability/post/responses",
+          "spec": [
+            "200",
+            "404",
+            "422"
+          ],
+          "code": [
+            "201",
+            "422"
+          ]
+        }
+      ],
+      "direction": "response",
+      "source_line": 1556
+    },
+    {
+      "id": "DB-018",
+      "category": "complex",
+      "level": "advanced",
+      "method": "POST",
+      "path": "/api/v1/hotels/preview",
+      "source": "demobooking/hotels.py",
+      "function": "hotels_preview",
+      "spec_pointer": "#/paths/~1api~1v1~1hotels~1preview/post",
+      "changes": [
+        {
+          "category": "nullability_drift",
+          "where": "#/components/schemas/HotelsPreviewContact/properties/note",
+          "spec": "string",
+          "code": "string | null"
+        },
+        {
+          "category": "type_drift",
+          "where": "#/components/schemas/HotelsPreviewCardPayment/properties/installments",
+          "spec": "string",
+          "code": "integer"
+        }
+      ],
+      "direction": "response",
+      "source_line": 1778
+    },
+    {
+      "id": "DB-019",
+      "category": "control",
+      "level": "basic",
+      "method": "POST",
+      "path": "/api/v1/hotels/validate",
+      "source": "demobooking/hotels.py",
+      "function": "hotels_validate",
+      "spec_pointer": "#/paths/~1api~1v1~1hotels~1validate/post",
+      "changes": [],
+      "direction": "response",
+      "source_line": 2000
+    },
+    {
+      "id": "DB-020",
+      "category": "ghost_endpoint",
+      "level": "basic",
+      "method": "POST",
+      "path": "/api/v1/hotels/internal-reconcile",
+      "source": "demobooking/hotels.py",
+      "function": "hotels_internal_reconcile",
+      "spec_pointer": null,
+      "changes": [
+        {
+          "category": "ghost_endpoint",
+          "where": "#/paths/~1api~1v1~1hotels~1internal-reconcile/post",
+          "spec": "absent",
+          "code": "POST /api/v1/hotels/internal-reconcile"
+        }
+      ],
+      "direction": "response",
+      "source_line": 2222
+    },
+    {
+      "id": "DB-102",
+      "category": "missing_endpoint",
+      "level": "basic",
+      "method": "GET",
+      "path": "/api/v1/hotels/legacy-export",
+      "source": null,
+      "function": null,
+      "spec_pointer": "#/paths/~1api~1v1~1hotels~1legacy-export/get",
+      "changes": [
+        {
+          "category": "missing_endpoint",
+          "spec": "GET /api/v1/hotels/legacy-export",
+          "code": "absent"
+        }
+      ]
+    },
+    {
+      "id": "DB-021",
+      "category": "parameter_drift",
+      "level": "basic",
+      "method": "POST",
+      "path": "/api/v1/rooms/search",
+      "source": "demobooking/rooms.py",
+      "function": "rooms_search",
+      "spec_pointer": "#/paths/~1api~1v1~1rooms~1search/post",
+      "changes": [
+        {
+          "category": "parameter_drift",
+          "where": "parameters/cookie",
+          "spec": "campaign отсутствует или переименован",
+          "code": "campaign: str, default=demo"
+        }
+      ],
+      "direction": "request",
+      "source_line": 225
+    },
+    {
+      "id": "DB-022",
+      "category": "required_drift",
+      "level": "basic",
+      "method": "POST",
+      "path": "/api/v1/rooms/create",
+      "source": "demobooking/rooms.py",
+      "function": "rooms_create",
+      "spec_pointer": "#/paths/~1api~1v1~1rooms~1create/post",
+      "changes": [
+        {
+          "category": "required_drift",
+          "where": "parameters/query/tenant/required",
+          "spec": false,
+          "code": true
+        }
+      ],
+      "direction": "request",
+      "source_line": 447
+    },
+    {
+      "id": "DB-023",
+      "category": "nullability_drift",
+      "level": "basic",
+      "method": "POST",
+      "path": "/api/v1/rooms/update",
+      "source": "demobooking/rooms.py",
+      "function": "rooms_update",
+      "spec_pointer": "#/paths/~1api~1v1~1rooms~1update/post",
+      "changes": [
+        {
+          "category": "nullability_drift",
+          "where": "#/components/schemas/RoomsUpdateRequest/properties/note",
+          "spec": "string",
+          "code": "string | null"
+        }
+      ],
+      "direction": "request",
+      "source_line": 669
+    },
+    {
+      "id": "DB-024",
+      "category": "type_drift",
+      "level": "basic",
+      "method": "POST",
+      "path": "/api/v1/rooms/quote",
+      "source": "demobooking/rooms.py",
+      "function": "rooms_quote",
+      "spec_pointer": "#/paths/~1api~1v1~1rooms~1quote/post",
+      "changes": [
+        {
+          "category": "type_drift",
+          "where": "#/components/schemas/RoomsQuoteRequest/properties/status",
+          "spec": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "confirmed"
+            ]
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "confirmed",
+              "cancelled"
+            ]
+          }
+        }
+      ],
+      "direction": "request",
+      "source_line": 891
+    },
+    {
+      "id": "DB-025",
+      "category": "additive_drift",
+      "level": "basic",
+      "method": "POST",
+      "path": "/api/v1/rooms/confirm",
+      "source": "demobooking/rooms.py",
+      "function": "rooms_confirm",
+      "spec_pointer": "#/paths/~1api~1v1~1rooms~1confirm/post",
+      "changes": [
+        {
+          "category": "additive_drift",
+          "where": "#/components/schemas/RoomsConfirmRequest/properties/supplier_reference",
+          "spec": "absent",
+          "code": "string"
+        }
+      ],
+      "direction": "request",
+      "source_line": 1113
+    },
+    {
+      "id": "DB-026",
+      "category": "destructive_drift",
+      "level": "basic",
+      "method": "POST",
+      "path": "/api/v1/rooms/cancel",
+      "source": "demobooking/rooms.py",
+      "function": "rooms_cancel",
+      "spec_pointer": "#/paths/~1api~1v1~1rooms~1cancel/post",
+      "changes": [
+        {
+          "category": "destructive_drift",
+          "where": "#/components/schemas/RoomsCancelRequest/properties/legacy_code",
+          "spec": "string",
+          "code": "absent"
+        }
+      ],
+      "direction": "request",
+      "source_line": 1335
+    },
+    {
+      "id": "DB-027",
+      "category": "status_code_drift",
+      "level": "basic",
+      "method": "POST",
+      "path": "/api/v1/rooms/availability",
+      "source": "demobooking/rooms.py",
+      "function": "rooms_availability",
+      "spec_pointer": "#/paths/~1api~1v1~1rooms~1availability/post",
+      "changes": [
+        {
+          "category": "status_code_drift",
+          "where": "#/paths/~1api~1v1~1rooms~1availability/post/responses",
+          "spec": [
+            "200",
+            "404",
+            "422"
+          ],
+          "code": [
+            "201",
+            "422"
+          ]
+        }
+      ],
+      "direction": "request",
+      "source_line": 1557
+    },
+    {
+      "id": "DB-028",
+      "category": "complex",
+      "level": "advanced",
+      "method": "POST",
+      "path": "/api/v1/rooms/preview",
+      "source": "demobooking/rooms.py",
+      "function": "rooms_preview",
+      "spec_pointer": "#/paths/~1api~1v1~1rooms~1preview/post",
+      "changes": [
+        {
+          "category": "nullability_drift",
+          "where": "#/components/schemas/RoomsPreviewContact/properties/note",
+          "spec": "string",
+          "code": "string | null"
+        },
+        {
+          "category": "type_drift",
+          "where": "#/components/schemas/RoomsPreviewCardPayment/properties/installments",
+          "spec": "string",
+          "code": "integer"
+        }
+      ],
+      "direction": "request",
+      "source_line": 1779
+    },
+    {
+      "id": "DB-029",
+      "category": "control",
+      "level": "basic",
+      "method": "POST",
+      "path": "/api/v1/rooms/validate",
+      "source": "demobooking/rooms.py",
+      "function": "rooms_validate",
+      "spec_pointer": "#/paths/~1api~1v1~1rooms~1validate/post",
+      "changes": [],
+      "direction": "request",
+      "source_line": 2001
+    },
+    {
+      "id": "DB-030",
+      "category": "ghost_endpoint",
+      "level": "basic",
+      "method": "POST",
+      "path": "/api/v1/rooms/internal-reconcile",
+      "source": "demobooking/rooms.py",
+      "function": "rooms_internal_reconcile",
+      "spec_pointer": null,
+      "changes": [
+        {
+          "category": "ghost_endpoint",
+          "where": "#/paths/~1api~1v1~1rooms~1internal-reconcile/post",
+          "spec": "absent",
+          "code": "POST /api/v1/rooms/internal-reconcile"
+        }
+      ],
+      "direction": "request",
+      "source_line": 2223
+    },
+    {
+      "id": "DB-103",
+      "category": "missing_endpoint",
+      "level": "basic",
+      "method": "GET",
+      "path": "/api/v1/rooms/legacy-export",
+      "source": null,
+      "function": null,
+      "spec_pointer": "#/paths/~1api~1v1~1rooms~1legacy-export/get",
+      "changes": [
+        {
+          "category": "missing_endpoint",
+          "spec": "GET /api/v1/rooms/legacy-export",
+          "code": "absent"
+        }
+      ]
+    },
+    {
+      "id": "DB-031",
+      "category": "parameter_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/guests/search",
+      "source": "demobooking/guests.py",
+      "function": "guests_search",
+      "spec_pointer": "#/paths/~1api~1v1~1guests~1search/post",
+      "changes": [
+        {
+          "category": "parameter_drift",
+          "where": "parameters/query",
+          "spec": "campaign отсутствует или переименован",
+          "code": "campaign: str, default=demo"
+        }
+      ],
+      "direction": "response",
+      "source_line": 225
+    },
+    {
+      "id": "DB-032",
+      "category": "required_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/guests/create",
+      "source": "demobooking/guests.py",
+      "function": "guests_create",
+      "spec_pointer": "#/paths/~1api~1v1~1guests~1create/post",
+      "changes": [
+        {
+          "category": "required_drift",
+          "where": "#/components/schemas/GuestsCreateRequest/required",
+          "spec": [],
+          "code": [
+            "name"
+          ]
+        }
+      ],
+      "direction": "response",
+      "source_line": 447
+    },
+    {
+      "id": "DB-033",
+      "category": "nullability_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/guests/update",
+      "source": "demobooking/guests.py",
+      "function": "guests_update",
+      "spec_pointer": "#/paths/~1api~1v1~1guests~1update/post",
+      "changes": [
+        {
+          "category": "nullability_drift",
+          "where": "#/components/schemas/GuestsUpdateResponse/properties/note",
+          "spec": "string",
+          "code": "string | null"
+        }
+      ],
+      "direction": "response",
+      "source_line": 669
+    },
+    {
+      "id": "DB-034",
+      "category": "type_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/guests/quote",
+      "source": "demobooking/guests.py",
+      "function": "guests_quote",
+      "spec_pointer": "#/paths/~1api~1v1~1guests~1quote/post",
+      "changes": [
+        {
+          "category": "type_drift",
+          "where": "#/components/schemas/GuestsQuoteResponse/properties/tags",
+          "spec": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "code": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      ],
+      "direction": "response",
+      "source_line": 891
+    },
+    {
+      "id": "DB-035",
+      "category": "additive_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/guests/confirm",
+      "source": "demobooking/guests.py",
+      "function": "guests_confirm",
+      "spec_pointer": "#/paths/~1api~1v1~1guests~1confirm/post",
+      "changes": [
+        {
+          "category": "additive_drift",
+          "where": "#/paths/~1api~1v1~1guests~1confirm/post/requestBody",
+          "spec": "absent",
+          "code": "GuestsConfirmRequest"
+        }
+      ],
+      "direction": "response",
+      "source_line": 1113
+    },
+    {
+      "id": "DB-036",
+      "category": "destructive_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/guests/cancel",
+      "source": "demobooking/guests.py",
+      "function": "guests_cancel",
+      "spec_pointer": "#/paths/~1api~1v1~1guests~1cancel/post",
+      "changes": [
+        {
+          "category": "destructive_drift",
+          "where": "#/paths/~1api~1v1~1guests~1cancel/post/requestBody",
+          "spec": "GuestsCancelRequest",
+          "code": "absent"
+        }
+      ],
+      "direction": "response",
+      "source_line": 1335
+    },
+    {
+      "id": "DB-037",
+      "category": "status_code_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/guests/availability",
+      "source": "demobooking/guests.py",
+      "function": "guests_availability",
+      "spec_pointer": "#/paths/~1api~1v1~1guests~1availability/post",
+      "changes": [
+        {
+          "category": "status_code_drift",
+          "where": "#/paths/~1api~1v1~1guests~1availability/post/responses",
+          "spec": [
+            "200",
+            "404",
+            "422"
+          ],
+          "code": [
+            "201",
+            "422"
+          ]
+        }
+      ],
+      "direction": "response",
+      "source_line": 1556
+    },
+    {
+      "id": "DB-038",
+      "category": "complex",
+      "level": "advanced",
+      "method": "POST",
+      "path": "/api/v1/guests/preview",
+      "source": "demobooking/guests.py",
+      "function": "guests_preview",
+      "spec_pointer": "#/paths/~1api~1v1~1guests~1preview/post",
+      "changes": [
+        {
+          "category": "nullability_drift",
+          "where": "#/components/schemas/GuestsPreviewContact/properties/note",
+          "spec": "string",
+          "code": "string | null"
+        },
+        {
+          "category": "type_drift",
+          "where": "#/components/schemas/GuestsPreviewCardPayment/properties/installments",
+          "spec": "string",
+          "code": "integer"
+        }
+      ],
+      "direction": "response",
+      "source_line": 1778
+    },
+    {
+      "id": "DB-039",
+      "category": "control",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/guests/validate",
+      "source": "demobooking/guests.py",
+      "function": "guests_validate",
+      "spec_pointer": "#/paths/~1api~1v1~1guests~1validate/post",
+      "changes": [],
+      "direction": "response",
+      "source_line": 2000
+    },
+    {
+      "id": "DB-040",
+      "category": "ghost_endpoint",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/guests/internal-reconcile",
+      "source": "demobooking/guests.py",
+      "function": "guests_internal_reconcile",
+      "spec_pointer": null,
+      "changes": [
+        {
+          "category": "ghost_endpoint",
+          "where": "#/paths/~1api~1v1~1guests~1internal-reconcile/post",
+          "spec": "absent",
+          "code": "POST /api/v1/guests/internal-reconcile"
+        }
+      ],
+      "direction": "response",
+      "source_line": 2222
+    },
+    {
+      "id": "DB-104",
+      "category": "missing_endpoint",
+      "level": "basic",
+      "method": "GET",
+      "path": "/api/v1/guests/legacy-export",
+      "source": null,
+      "function": null,
+      "spec_pointer": "#/paths/~1api~1v1~1guests~1legacy-export/get",
+      "changes": [
+        {
+          "category": "missing_endpoint",
+          "spec": "GET /api/v1/guests/legacy-export",
+          "code": "absent"
+        }
+      ]
+    },
+    {
+      "id": "DB-041",
+      "category": "parameter_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/payments/search",
+      "source": "demobooking/payments.py",
+      "function": "payments_search",
+      "spec_pointer": "#/paths/~1api~1v1~1payments~1search/post",
+      "changes": [
+        {
+          "category": "parameter_drift",
+          "where": "parameters/header",
+          "spec": "campaign отсутствует или переименован",
+          "code": "campaign: str, default=demo"
+        }
+      ],
+      "direction": "request",
+      "source_line": 225
+    },
+    {
+      "id": "DB-042",
+      "category": "required_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/payments/create",
+      "source": "demobooking/payments.py",
+      "function": "payments_create",
+      "spec_pointer": "#/paths/~1api~1v1~1payments~1create/post",
+      "changes": [
+        {
+          "category": "required_drift",
+          "where": "#/paths/~1api~1v1~1payments~1create/post/requestBody/required",
+          "spec": false,
+          "code": true
+        }
+      ],
+      "direction": "request",
+      "source_line": 447
+    },
+    {
+      "id": "DB-043",
+      "category": "nullability_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/payments/update",
+      "source": "demobooking/payments.py",
+      "function": "payments_update",
+      "spec_pointer": "#/paths/~1api~1v1~1payments~1update/post",
+      "changes": [
+        {
+          "category": "nullability_drift",
+          "where": "#/components/schemas/PaymentsUpdateRequest/properties/note",
+          "spec": "string",
+          "code": "string | null"
+        }
+      ],
+      "direction": "request",
+      "source_line": 669
+    },
+    {
+      "id": "DB-044",
+      "category": "type_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/payments/quote",
+      "source": "demobooking/payments.py",
+      "function": "payments_quote",
+      "spec_pointer": "#/paths/~1api~1v1~1payments~1quote/post",
+      "changes": [
+        {
+          "category": "type_drift",
+          "where": "#/components/schemas/PaymentsQuoteRequest/properties/amount",
+          "spec": {
+            "type": "integer"
+          },
+          "code": {
+            "type": "number"
+          }
+        }
+      ],
+      "direction": "request",
+      "source_line": 891
+    },
+    {
+      "id": "DB-045",
+      "category": "additive_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/payments/confirm",
+      "source": "demobooking/payments.py",
+      "function": "payments_confirm",
+      "spec_pointer": "#/paths/~1api~1v1~1payments~1confirm/post",
+      "changes": [
+        {
+          "category": "additive_drift",
+          "where": "#/components/schemas/PaymentsConfirmRequest/properties/supplier_reference",
+          "spec": "absent",
+          "code": "string"
+        }
+      ],
+      "direction": "request",
+      "source_line": 1113
+    },
+    {
+      "id": "DB-046",
+      "category": "destructive_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/payments/cancel",
+      "source": "demobooking/payments.py",
+      "function": "payments_cancel",
+      "spec_pointer": "#/paths/~1api~1v1~1payments~1cancel/post",
+      "changes": [
+        {
+          "category": "destructive_drift",
+          "where": "#/components/schemas/PaymentsCancelRequest/properties/legacy_code",
+          "spec": "string",
+          "code": "absent"
+        }
+      ],
+      "direction": "request",
+      "source_line": 1335
+    },
+    {
+      "id": "DB-047",
+      "category": "status_code_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/payments/availability",
+      "source": "demobooking/payments.py",
+      "function": "payments_availability",
+      "spec_pointer": "#/paths/~1api~1v1~1payments~1availability/post",
+      "changes": [
+        {
+          "category": "status_code_drift",
+          "where": "#/paths/~1api~1v1~1payments~1availability/post/responses",
+          "spec": [
+            "200",
+            "404",
+            "422"
+          ],
+          "code": [
+            "201",
+            "422"
+          ]
+        }
+      ],
+      "direction": "request",
+      "source_line": 1557
+    },
+    {
+      "id": "DB-048",
+      "category": "complex",
+      "level": "advanced",
+      "method": "POST",
+      "path": "/api/v1/payments/preview",
+      "source": "demobooking/payments.py",
+      "function": "payments_preview",
+      "spec_pointer": "#/paths/~1api~1v1~1payments~1preview/post",
+      "changes": [
+        {
+          "category": "nullability_drift",
+          "where": "#/components/schemas/PaymentsPreviewContact/properties/note",
+          "spec": "string",
+          "code": "string | null"
+        },
+        {
+          "category": "type_drift",
+          "where": "#/components/schemas/PaymentsPreviewCardPayment/properties/installments",
+          "spec": "string",
+          "code": "integer"
+        }
+      ],
+      "direction": "request",
+      "source_line": 1779
+    },
+    {
+      "id": "DB-049",
+      "category": "control",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/payments/validate",
+      "source": "demobooking/payments.py",
+      "function": "payments_validate",
+      "spec_pointer": "#/paths/~1api~1v1~1payments~1validate/post",
+      "changes": [],
+      "direction": "request",
+      "source_line": 2001
+    },
+    {
+      "id": "DB-050",
+      "category": "ghost_endpoint",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/payments/internal-reconcile",
+      "source": "demobooking/payments.py",
+      "function": "payments_internal_reconcile",
+      "spec_pointer": null,
+      "changes": [
+        {
+          "category": "ghost_endpoint",
+          "where": "#/paths/~1api~1v1~1payments~1internal-reconcile/post",
+          "spec": "absent",
+          "code": "POST /api/v1/payments/internal-reconcile"
+        }
+      ],
+      "direction": "request",
+      "source_line": 2223
+    },
+    {
+      "id": "DB-105",
+      "category": "missing_endpoint",
+      "level": "basic",
+      "method": "GET",
+      "path": "/api/v1/payments/legacy-export",
+      "source": null,
+      "function": null,
+      "spec_pointer": "#/paths/~1api~1v1~1payments~1legacy-export/get",
+      "changes": [
+        {
+          "category": "missing_endpoint",
+          "spec": "GET /api/v1/payments/legacy-export",
+          "code": "absent"
+        }
+      ]
+    },
+    {
+      "id": "DB-051",
+      "category": "parameter_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/invoices/search",
+      "source": "demobooking/invoices.py",
+      "function": "invoices_search",
+      "spec_pointer": "#/paths/~1api~1v1~1invoices~1search/post",
+      "changes": [
+        {
+          "category": "parameter_drift",
+          "where": "parameters/cookie",
+          "spec": "campaign отсутствует или переименован",
+          "code": "campaign: str, default=demo"
+        }
+      ],
+      "direction": "response",
+      "source_line": 225
+    },
+    {
+      "id": "DB-052",
+      "category": "required_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/invoices/create",
+      "source": "demobooking/invoices.py",
+      "function": "invoices_create",
+      "spec_pointer": "#/paths/~1api~1v1~1invoices~1create/post",
+      "changes": [
+        {
+          "category": "required_drift",
+          "where": "parameters/query/tenant/required",
+          "spec": false,
+          "code": true
+        }
+      ],
+      "direction": "response",
+      "source_line": 447
+    },
+    {
+      "id": "DB-053",
+      "category": "nullability_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/invoices/update",
+      "source": "demobooking/invoices.py",
+      "function": "invoices_update",
+      "spec_pointer": "#/paths/~1api~1v1~1invoices~1update/post",
+      "changes": [
+        {
+          "category": "nullability_drift",
+          "where": "#/components/schemas/InvoicesUpdateResponse/properties/note",
+          "spec": "string",
+          "code": "string | null"
+        }
+      ],
+      "direction": "response",
+      "source_line": 669
+    },
+    {
+      "id": "DB-054",
+      "category": "type_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/invoices/quote",
+      "source": "demobooking/invoices.py",
+      "function": "invoices_quote",
+      "spec_pointer": "#/paths/~1api~1v1~1invoices~1quote/post",
+      "changes": [
+        {
+          "category": "type_drift",
+          "where": "#/components/schemas/InvoicesQuoteResponse/properties/quantity",
+          "spec": {
+            "type": "string"
+          },
+          "code": {
+            "type": "integer"
+          }
+        }
+      ],
+      "direction": "response",
+      "source_line": 891
+    },
+    {
+      "id": "DB-055",
+      "category": "additive_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/invoices/confirm",
+      "source": "demobooking/invoices.py",
+      "function": "invoices_confirm",
+      "spec_pointer": "#/paths/~1api~1v1~1invoices~1confirm/post",
+      "changes": [
+        {
+          "category": "additive_drift",
+          "where": "#/paths/~1api~1v1~1invoices~1confirm/post/requestBody",
+          "spec": "absent",
+          "code": "InvoicesConfirmRequest"
+        }
+      ],
+      "direction": "response",
+      "source_line": 1113
+    },
+    {
+      "id": "DB-056",
+      "category": "destructive_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/invoices/cancel",
+      "source": "demobooking/invoices.py",
+      "function": "invoices_cancel",
+      "spec_pointer": "#/paths/~1api~1v1~1invoices~1cancel/post",
+      "changes": [
+        {
+          "category": "destructive_drift",
+          "where": "#/paths/~1api~1v1~1invoices~1cancel/post/requestBody",
+          "spec": "InvoicesCancelRequest",
+          "code": "absent"
+        }
+      ],
+      "direction": "response",
+      "source_line": 1335
+    },
+    {
+      "id": "DB-057",
+      "category": "status_code_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/invoices/availability",
+      "source": "demobooking/invoices.py",
+      "function": "invoices_availability",
+      "spec_pointer": "#/paths/~1api~1v1~1invoices~1availability/post",
+      "changes": [
+        {
+          "category": "status_code_drift",
+          "where": "#/paths/~1api~1v1~1invoices~1availability/post/responses",
+          "spec": [
+            "200",
+            "404",
+            "422"
+          ],
+          "code": [
+            "201",
+            "422"
+          ]
+        }
+      ],
+      "direction": "response",
+      "source_line": 1556
+    },
+    {
+      "id": "DB-058",
+      "category": "complex",
+      "level": "advanced",
+      "method": "POST",
+      "path": "/api/v1/invoices/preview",
+      "source": "demobooking/invoices.py",
+      "function": "invoices_preview",
+      "spec_pointer": "#/paths/~1api~1v1~1invoices~1preview/post",
+      "changes": [
+        {
+          "category": "nullability_drift",
+          "where": "#/components/schemas/InvoicesPreviewContact/properties/note",
+          "spec": "string",
+          "code": "string | null"
+        },
+        {
+          "category": "type_drift",
+          "where": "#/components/schemas/InvoicesPreviewCardPayment/properties/installments",
+          "spec": "string",
+          "code": "integer"
+        }
+      ],
+      "direction": "response",
+      "source_line": 1778
+    },
+    {
+      "id": "DB-059",
+      "category": "control",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/invoices/validate",
+      "source": "demobooking/invoices.py",
+      "function": "invoices_validate",
+      "spec_pointer": "#/paths/~1api~1v1~1invoices~1validate/post",
+      "changes": [],
+      "direction": "response",
+      "source_line": 2000
+    },
+    {
+      "id": "DB-060",
+      "category": "ghost_endpoint",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/invoices/internal-reconcile",
+      "source": "demobooking/invoices.py",
+      "function": "invoices_internal_reconcile",
+      "spec_pointer": null,
+      "changes": [
+        {
+          "category": "ghost_endpoint",
+          "where": "#/paths/~1api~1v1~1invoices~1internal-reconcile/post",
+          "spec": "absent",
+          "code": "POST /api/v1/invoices/internal-reconcile"
+        }
+      ],
+      "direction": "response",
+      "source_line": 2222
+    },
+    {
+      "id": "DB-106",
+      "category": "missing_endpoint",
+      "level": "basic",
+      "method": "GET",
+      "path": "/api/v1/invoices/legacy-export",
+      "source": null,
+      "function": null,
+      "spec_pointer": "#/paths/~1api~1v1~1invoices~1legacy-export/get",
+      "changes": [
+        {
+          "category": "missing_endpoint",
+          "spec": "GET /api/v1/invoices/legacy-export",
+          "code": "absent"
+        }
+      ]
+    },
+    {
+      "id": "DB-061",
+      "category": "parameter_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/transfers/search",
+      "source": "demobooking/transfers.py",
+      "function": "transfers_search",
+      "spec_pointer": "#/paths/~1api~1v1~1transfers~1search/post",
+      "changes": [
+        {
+          "category": "parameter_drift",
+          "where": "parameters/query",
+          "spec": "campaign отсутствует или переименован",
+          "code": "campaign: str, default=demo"
+        },
+        {
+          "category": "parameter_drift",
+          "where": "#/paths/~1api~1v1~1transfers~1search/post/requestBody/content",
+          "spec": "application/xml",
+          "code": "application/json"
+        }
+      ],
+      "direction": "request",
+      "source_line": 225
+    },
+    {
+      "id": "DB-062",
+      "category": "required_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/transfers/create",
+      "source": "demobooking/transfers.py",
+      "function": "transfers_create",
+      "spec_pointer": "#/paths/~1api~1v1~1transfers~1create/post",
+      "changes": [
+        {
+          "category": "required_drift",
+          "where": "#/components/schemas/TransfersCreateRequest/required",
+          "spec": [],
+          "code": [
+            "name"
+          ]
+        }
+      ],
+      "direction": "request",
+      "source_line": 447
+    },
+    {
+      "id": "DB-063",
+      "category": "nullability_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/transfers/update",
+      "source": "demobooking/transfers.py",
+      "function": "transfers_update",
+      "spec_pointer": "#/paths/~1api~1v1~1transfers~1update/post",
+      "changes": [
+        {
+          "category": "nullability_drift",
+          "where": "#/components/schemas/TransfersUpdateRequest/properties/note",
+          "spec": "string",
+          "code": "string | null"
+        }
+      ],
+      "direction": "request",
+      "source_line": 669
+    },
+    {
+      "id": "DB-064",
+      "category": "type_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/transfers/quote",
+      "source": "demobooking/transfers.py",
+      "function": "transfers_quote",
+      "spec_pointer": "#/paths/~1api~1v1~1transfers~1quote/post",
+      "changes": [
+        {
+          "category": "type_drift",
+          "where": "#/components/schemas/TransfersQuoteRequest/properties/start_date",
+          "spec": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "code": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      ],
+      "direction": "request",
+      "source_line": 891
+    },
+    {
+      "id": "DB-065",
+      "category": "additive_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/transfers/confirm",
+      "source": "demobooking/transfers.py",
+      "function": "transfers_confirm",
+      "spec_pointer": "#/paths/~1api~1v1~1transfers~1confirm/post",
+      "changes": [
+        {
+          "category": "additive_drift",
+          "where": "#/components/schemas/TransfersConfirmRequest/properties/supplier_reference",
+          "spec": "absent",
+          "code": "string"
+        }
+      ],
+      "direction": "request",
+      "source_line": 1113
+    },
+    {
+      "id": "DB-066",
+      "category": "destructive_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/transfers/cancel",
+      "source": "demobooking/transfers.py",
+      "function": "transfers_cancel",
+      "spec_pointer": "#/paths/~1api~1v1~1transfers~1cancel/post",
+      "changes": [
+        {
+          "category": "destructive_drift",
+          "where": "#/components/schemas/TransfersCancelRequest/properties/legacy_code",
+          "spec": "string",
+          "code": "absent"
+        }
+      ],
+      "direction": "request",
+      "source_line": 1335
+    },
+    {
+      "id": "DB-067",
+      "category": "status_code_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/transfers/availability",
+      "source": "demobooking/transfers.py",
+      "function": "transfers_availability",
+      "spec_pointer": "#/paths/~1api~1v1~1transfers~1availability/post",
+      "changes": [
+        {
+          "category": "status_code_drift",
+          "where": "#/paths/~1api~1v1~1transfers~1availability/post/responses",
+          "spec": [
+            "200",
+            "404",
+            "422"
+          ],
+          "code": [
+            "201",
+            "422"
+          ]
+        }
+      ],
+      "direction": "request",
+      "source_line": 1557
+    },
+    {
+      "id": "DB-068",
+      "category": "complex",
+      "level": "advanced",
+      "method": "POST",
+      "path": "/api/v1/transfers/preview",
+      "source": "demobooking/transfers.py",
+      "function": "transfers_preview",
+      "spec_pointer": "#/paths/~1api~1v1~1transfers~1preview/post",
+      "changes": [
+        {
+          "category": "nullability_drift",
+          "where": "#/components/schemas/TransfersPreviewContact/properties/note",
+          "spec": "string",
+          "code": "string | null"
+        },
+        {
+          "category": "type_drift",
+          "where": "#/components/schemas/TransfersPreviewCardPayment/properties/installments",
+          "spec": "string",
+          "code": "integer"
+        }
+      ],
+      "direction": "request",
+      "source_line": 1779
+    },
+    {
+      "id": "DB-069",
+      "category": "control",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/transfers/validate",
+      "source": "demobooking/transfers.py",
+      "function": "transfers_validate",
+      "spec_pointer": "#/paths/~1api~1v1~1transfers~1validate/post",
+      "changes": [],
+      "direction": "request",
+      "source_line": 2001
+    },
+    {
+      "id": "DB-070",
+      "category": "ghost_endpoint",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/transfers/internal-reconcile",
+      "source": "demobooking/transfers.py",
+      "function": "transfers_internal_reconcile",
+      "spec_pointer": null,
+      "changes": [
+        {
+          "category": "ghost_endpoint",
+          "where": "#/paths/~1api~1v1~1transfers~1internal-reconcile/post",
+          "spec": "absent",
+          "code": "POST /api/v1/transfers/internal-reconcile"
+        }
+      ],
+      "direction": "request",
+      "source_line": 2223
+    },
+    {
+      "id": "DB-107",
+      "category": "missing_endpoint",
+      "level": "basic",
+      "method": "GET",
+      "path": "/api/v1/transfers/legacy-export",
+      "source": null,
+      "function": null,
+      "spec_pointer": "#/paths/~1api~1v1~1transfers~1legacy-export/get",
+      "changes": [
+        {
+          "category": "missing_endpoint",
+          "spec": "GET /api/v1/transfers/legacy-export",
+          "code": "absent"
+        }
+      ]
+    },
+    {
+      "id": "DB-071",
+      "category": "parameter_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/activities/search",
+      "source": "demobooking/activities.py",
+      "function": "activities_search",
+      "spec_pointer": "#/paths/~1api~1v1~1activities~1search/post",
+      "changes": [
+        {
+          "category": "parameter_drift",
+          "where": "parameters/header",
+          "spec": "campaign отсутствует или переименован",
+          "code": "campaign: str, default=demo"
+        },
+        {
+          "category": "parameter_drift",
+          "where": "#/paths/~1api~1v1~1activities~1search/post/requestBody/content",
+          "spec": "application/xml",
+          "code": "application/json"
+        }
+      ],
+      "direction": "response",
+      "source_line": 225
+    },
+    {
+      "id": "DB-072",
+      "category": "required_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/activities/create",
+      "source": "demobooking/activities.py",
+      "function": "activities_create",
+      "spec_pointer": "#/paths/~1api~1v1~1activities~1create/post",
+      "changes": [
+        {
+          "category": "required_drift",
+          "where": "#/paths/~1api~1v1~1activities~1create/post/requestBody/required",
+          "spec": false,
+          "code": true
+        }
+      ],
+      "direction": "response",
+      "source_line": 447
+    },
+    {
+      "id": "DB-073",
+      "category": "nullability_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/activities/update",
+      "source": "demobooking/activities.py",
+      "function": "activities_update",
+      "spec_pointer": "#/paths/~1api~1v1~1activities~1update/post",
+      "changes": [
+        {
+          "category": "nullability_drift",
+          "where": "#/components/schemas/ActivitiesUpdateResponse/properties/note",
+          "spec": "string",
+          "code": "string | null"
+        }
+      ],
+      "direction": "response",
+      "source_line": 669
+    },
+    {
+      "id": "DB-074",
+      "category": "type_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/activities/quote",
+      "source": "demobooking/activities.py",
+      "function": "activities_quote",
+      "spec_pointer": "#/paths/~1api~1v1~1activities~1quote/post",
+      "changes": [
+        {
+          "category": "type_drift",
+          "where": "#/components/schemas/ActivitiesQuoteResponse/properties/status",
+          "spec": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "confirmed"
+            ]
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "confirmed",
+              "cancelled"
+            ]
+          }
+        }
+      ],
+      "direction": "response",
+      "source_line": 891
+    },
+    {
+      "id": "DB-075",
+      "category": "additive_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/activities/confirm",
+      "source": "demobooking/activities.py",
+      "function": "activities_confirm",
+      "spec_pointer": "#/paths/~1api~1v1~1activities~1confirm/post",
+      "changes": [
+        {
+          "category": "additive_drift",
+          "where": "#/paths/~1api~1v1~1activities~1confirm/post/requestBody",
+          "spec": "absent",
+          "code": "ActivitiesConfirmRequest"
+        }
+      ],
+      "direction": "response",
+      "source_line": 1113
+    },
+    {
+      "id": "DB-076",
+      "category": "destructive_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/activities/cancel",
+      "source": "demobooking/activities.py",
+      "function": "activities_cancel",
+      "spec_pointer": "#/paths/~1api~1v1~1activities~1cancel/post",
+      "changes": [
+        {
+          "category": "destructive_drift",
+          "where": "#/paths/~1api~1v1~1activities~1cancel/post/requestBody",
+          "spec": "ActivitiesCancelRequest",
+          "code": "absent"
+        }
+      ],
+      "direction": "response",
+      "source_line": 1335
+    },
+    {
+      "id": "DB-077",
+      "category": "status_code_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/activities/availability",
+      "source": "demobooking/activities.py",
+      "function": "activities_availability",
+      "spec_pointer": "#/paths/~1api~1v1~1activities~1availability/post",
+      "changes": [
+        {
+          "category": "status_code_drift",
+          "where": "#/paths/~1api~1v1~1activities~1availability/post/responses",
+          "spec": [
+            "200",
+            "404",
+            "422"
+          ],
+          "code": [
+            "201",
+            "422"
+          ]
+        }
+      ],
+      "direction": "response",
+      "source_line": 1556
+    },
+    {
+      "id": "DB-078",
+      "category": "complex",
+      "level": "advanced",
+      "method": "POST",
+      "path": "/api/v1/activities/preview",
+      "source": "demobooking/activities.py",
+      "function": "activities_preview",
+      "spec_pointer": "#/paths/~1api~1v1~1activities~1preview/post",
+      "changes": [
+        {
+          "category": "nullability_drift",
+          "where": "#/components/schemas/ActivitiesPreviewContact/properties/note",
+          "spec": "string",
+          "code": "string | null"
+        },
+        {
+          "category": "type_drift",
+          "where": "#/components/schemas/ActivitiesPreviewCardPayment/properties/installments",
+          "spec": "string",
+          "code": "integer"
+        }
+      ],
+      "direction": "response",
+      "source_line": 1778
+    },
+    {
+      "id": "DB-079",
+      "category": "control",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/activities/validate",
+      "source": "demobooking/activities.py",
+      "function": "activities_validate",
+      "spec_pointer": "#/paths/~1api~1v1~1activities~1validate/post",
+      "changes": [],
+      "direction": "response",
+      "source_line": 2000
+    },
+    {
+      "id": "DB-080",
+      "category": "ghost_endpoint",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/activities/internal-reconcile",
+      "source": "demobooking/activities.py",
+      "function": "activities_internal_reconcile",
+      "spec_pointer": null,
+      "changes": [
+        {
+          "category": "ghost_endpoint",
+          "where": "#/paths/~1api~1v1~1activities~1internal-reconcile/post",
+          "spec": "absent",
+          "code": "POST /api/v1/activities/internal-reconcile"
+        }
+      ],
+      "direction": "response",
+      "source_line": 2222
+    },
+    {
+      "id": "DB-108",
+      "category": "missing_endpoint",
+      "level": "basic",
+      "method": "GET",
+      "path": "/api/v1/activities/legacy-export",
+      "source": null,
+      "function": null,
+      "spec_pointer": "#/paths/~1api~1v1~1activities~1legacy-export/get",
+      "changes": [
+        {
+          "category": "missing_endpoint",
+          "spec": "GET /api/v1/activities/legacy-export",
+          "code": "absent"
+        }
+      ]
+    },
+    {
+      "id": "DB-081",
+      "category": "parameter_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/packages/search",
+      "source": "demobooking/packages.py",
+      "function": "packages_search",
+      "spec_pointer": "#/paths/~1api~1v1~1packages~1search/post",
+      "changes": [
+        {
+          "category": "parameter_drift",
+          "where": "parameters/cookie",
+          "spec": "campaign отсутствует или переименован",
+          "code": "campaign: str, default=demo"
+        },
+        {
+          "category": "parameter_drift",
+          "where": "#/paths/~1api~1v1~1packages~1search/post/requestBody/content",
+          "spec": "application/xml",
+          "code": "application/json"
+        }
+      ],
+      "direction": "request",
+      "source_line": 225
+    },
+    {
+      "id": "DB-082",
+      "category": "required_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/packages/create",
+      "source": "demobooking/packages.py",
+      "function": "packages_create",
+      "spec_pointer": "#/paths/~1api~1v1~1packages~1create/post",
+      "changes": [
+        {
+          "category": "required_drift",
+          "where": "parameters/query/tenant/required",
+          "spec": false,
+          "code": true
+        }
+      ],
+      "direction": "request",
+      "source_line": 447
+    },
+    {
+      "id": "DB-083",
+      "category": "nullability_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/packages/update",
+      "source": "demobooking/packages.py",
+      "function": "packages_update",
+      "spec_pointer": "#/paths/~1api~1v1~1packages~1update/post",
+      "changes": [
+        {
+          "category": "nullability_drift",
+          "where": "#/components/schemas/PackagesUpdateRequest/properties/note",
+          "spec": "string",
+          "code": "string | null"
+        }
+      ],
+      "direction": "request",
+      "source_line": 669
+    },
+    {
+      "id": "DB-084",
+      "category": "type_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/packages/quote",
+      "source": "demobooking/packages.py",
+      "function": "packages_quote",
+      "spec_pointer": "#/paths/~1api~1v1~1packages~1quote/post",
+      "changes": [
+        {
+          "category": "type_drift",
+          "where": "#/components/schemas/PackagesQuoteRequest/properties/tags",
+          "spec": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "code": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      ],
+      "direction": "request",
+      "source_line": 891
+    },
+    {
+      "id": "DB-085",
+      "category": "additive_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/packages/confirm",
+      "source": "demobooking/packages.py",
+      "function": "packages_confirm",
+      "spec_pointer": "#/paths/~1api~1v1~1packages~1confirm/post",
+      "changes": [
+        {
+          "category": "additive_drift",
+          "where": "#/components/schemas/PackagesConfirmRequest/properties/supplier_reference",
+          "spec": "absent",
+          "code": "string"
+        }
+      ],
+      "direction": "request",
+      "source_line": 1113
+    },
+    {
+      "id": "DB-086",
+      "category": "destructive_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/packages/cancel",
+      "source": "demobooking/packages.py",
+      "function": "packages_cancel",
+      "spec_pointer": "#/paths/~1api~1v1~1packages~1cancel/post",
+      "changes": [
+        {
+          "category": "destructive_drift",
+          "where": "#/components/schemas/PackagesCancelRequest/properties/legacy_code",
+          "spec": "string",
+          "code": "absent"
+        }
+      ],
+      "direction": "request",
+      "source_line": 1335
+    },
+    {
+      "id": "DB-087",
+      "category": "status_code_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/packages/availability",
+      "source": "demobooking/packages.py",
+      "function": "packages_availability",
+      "spec_pointer": "#/paths/~1api~1v1~1packages~1availability/post",
+      "changes": [
+        {
+          "category": "status_code_drift",
+          "where": "#/paths/~1api~1v1~1packages~1availability/post/responses",
+          "spec": [
+            "200",
+            "404",
+            "422"
+          ],
+          "code": [
+            "201",
+            "422"
+          ]
+        }
+      ],
+      "direction": "request",
+      "source_line": 1557
+    },
+    {
+      "id": "DB-088",
+      "category": "complex",
+      "level": "advanced",
+      "method": "POST",
+      "path": "/api/v1/packages/preview",
+      "source": "demobooking/packages.py",
+      "function": "packages_preview",
+      "spec_pointer": "#/paths/~1api~1v1~1packages~1preview/post",
+      "changes": [
+        {
+          "category": "nullability_drift",
+          "where": "#/components/schemas/PackagesPreviewContact/properties/note",
+          "spec": "string",
+          "code": "string | null"
+        },
+        {
+          "category": "type_drift",
+          "where": "#/components/schemas/PackagesPreviewCardPayment/properties/installments",
+          "spec": "string",
+          "code": "integer"
+        }
+      ],
+      "direction": "request",
+      "source_line": 1779
+    },
+    {
+      "id": "DB-089",
+      "category": "control",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/packages/validate",
+      "source": "demobooking/packages.py",
+      "function": "packages_validate",
+      "spec_pointer": "#/paths/~1api~1v1~1packages~1validate/post",
+      "changes": [],
+      "direction": "request",
+      "source_line": 2001
+    },
+    {
+      "id": "DB-090",
+      "category": "ghost_endpoint",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/packages/internal-reconcile",
+      "source": "demobooking/packages.py",
+      "function": "packages_internal_reconcile",
+      "spec_pointer": null,
+      "changes": [
+        {
+          "category": "ghost_endpoint",
+          "where": "#/paths/~1api~1v1~1packages~1internal-reconcile/post",
+          "spec": "absent",
+          "code": "POST /api/v1/packages/internal-reconcile"
+        }
+      ],
+      "direction": "request",
+      "source_line": 2223
+    },
+    {
+      "id": "DB-109",
+      "category": "missing_endpoint",
+      "level": "basic",
+      "method": "GET",
+      "path": "/api/v1/packages/legacy-export",
+      "source": null,
+      "function": null,
+      "spec_pointer": "#/paths/~1api~1v1~1packages~1legacy-export/get",
+      "changes": [
+        {
+          "category": "missing_endpoint",
+          "spec": "GET /api/v1/packages/legacy-export",
+          "code": "absent"
+        }
+      ]
+    },
+    {
+      "id": "DB-091",
+      "category": "parameter_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/loyalty/search",
+      "source": "demobooking/loyalty.py",
+      "function": "loyalty_search",
+      "spec_pointer": "#/paths/~1api~1v1~1loyalty~1search/post",
+      "changes": [
+        {
+          "category": "parameter_drift",
+          "where": "parameters/query",
+          "spec": "campaign отсутствует или переименован",
+          "code": "campaign: str, default=demo"
+        },
+        {
+          "category": "parameter_drift",
+          "where": "#/paths/~1api~1v1~1loyalty~1search/post/requestBody/content",
+          "spec": "application/xml",
+          "code": "application/json"
+        }
+      ],
+      "direction": "response",
+      "source_line": 225
+    },
+    {
+      "id": "DB-092",
+      "category": "required_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/loyalty/create",
+      "source": "demobooking/loyalty.py",
+      "function": "loyalty_create",
+      "spec_pointer": "#/paths/~1api~1v1~1loyalty~1create/post",
+      "changes": [
+        {
+          "category": "required_drift",
+          "where": "#/components/schemas/LoyaltyCreateRequest/required",
+          "spec": [],
+          "code": [
+            "name"
+          ]
+        }
+      ],
+      "direction": "response",
+      "source_line": 447
+    },
+    {
+      "id": "DB-093",
+      "category": "nullability_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/loyalty/update",
+      "source": "demobooking/loyalty.py",
+      "function": "loyalty_update",
+      "spec_pointer": "#/paths/~1api~1v1~1loyalty~1update/post",
+      "changes": [
+        {
+          "category": "nullability_drift",
+          "where": "#/components/schemas/LoyaltyUpdateResponse/properties/note",
+          "spec": "string",
+          "code": "string | null"
+        }
+      ],
+      "direction": "response",
+      "source_line": 669
+    },
+    {
+      "id": "DB-094",
+      "category": "type_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/loyalty/quote",
+      "source": "demobooking/loyalty.py",
+      "function": "loyalty_quote",
+      "spec_pointer": "#/paths/~1api~1v1~1loyalty~1quote/post",
+      "changes": [
+        {
+          "category": "type_drift",
+          "where": "#/components/schemas/LoyaltyQuoteResponse/properties/amount",
+          "spec": {
+            "type": "integer"
+          },
+          "code": {
+            "type": "number"
+          }
+        }
+      ],
+      "direction": "response",
+      "source_line": 891
+    },
+    {
+      "id": "DB-095",
+      "category": "additive_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/loyalty/confirm",
+      "source": "demobooking/loyalty.py",
+      "function": "loyalty_confirm",
+      "spec_pointer": "#/paths/~1api~1v1~1loyalty~1confirm/post",
+      "changes": [
+        {
+          "category": "additive_drift",
+          "where": "#/paths/~1api~1v1~1loyalty~1confirm/post/requestBody",
+          "spec": "absent",
+          "code": "LoyaltyConfirmRequest"
+        }
+      ],
+      "direction": "response",
+      "source_line": 1113
+    },
+    {
+      "id": "DB-096",
+      "category": "destructive_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/loyalty/cancel",
+      "source": "demobooking/loyalty.py",
+      "function": "loyalty_cancel",
+      "spec_pointer": "#/paths/~1api~1v1~1loyalty~1cancel/post",
+      "changes": [
+        {
+          "category": "destructive_drift",
+          "where": "#/paths/~1api~1v1~1loyalty~1cancel/post/requestBody",
+          "spec": "LoyaltyCancelRequest",
+          "code": "absent"
+        }
+      ],
+      "direction": "response",
+      "source_line": 1335
+    },
+    {
+      "id": "DB-097",
+      "category": "status_code_drift",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/loyalty/availability",
+      "source": "demobooking/loyalty.py",
+      "function": "loyalty_availability",
+      "spec_pointer": "#/paths/~1api~1v1~1loyalty~1availability/post",
+      "changes": [
+        {
+          "category": "status_code_drift",
+          "where": "#/paths/~1api~1v1~1loyalty~1availability/post/responses",
+          "spec": [
+            "200",
+            "404",
+            "422"
+          ],
+          "code": [
+            "201",
+            "422"
+          ]
+        }
+      ],
+      "direction": "response",
+      "source_line": 1556
+    },
+    {
+      "id": "DB-098",
+      "category": "complex",
+      "level": "advanced",
+      "method": "POST",
+      "path": "/api/v1/loyalty/preview",
+      "source": "demobooking/loyalty.py",
+      "function": "loyalty_preview",
+      "spec_pointer": "#/paths/~1api~1v1~1loyalty~1preview/post",
+      "changes": [
+        {
+          "category": "nullability_drift",
+          "where": "#/components/schemas/LoyaltyPreviewContact/properties/note",
+          "spec": "string",
+          "code": "string | null"
+        },
+        {
+          "category": "type_drift",
+          "where": "#/components/schemas/LoyaltyPreviewCardPayment/properties/installments",
+          "spec": "string",
+          "code": "integer"
+        }
+      ],
+      "direction": "response",
+      "source_line": 1778
+    },
+    {
+      "id": "DB-099",
+      "category": "control",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/loyalty/validate",
+      "source": "demobooking/loyalty.py",
+      "function": "loyalty_validate",
+      "spec_pointer": "#/paths/~1api~1v1~1loyalty~1validate/post",
+      "changes": [],
+      "direction": "response",
+      "source_line": 2000
+    },
+    {
+      "id": "DB-100",
+      "category": "ghost_endpoint",
+      "level": "intermediate",
+      "method": "POST",
+      "path": "/api/v1/loyalty/internal-reconcile",
+      "source": "demobooking/loyalty.py",
+      "function": "loyalty_internal_reconcile",
+      "spec_pointer": null,
+      "changes": [
+        {
+          "category": "ghost_endpoint",
+          "where": "#/paths/~1api~1v1~1loyalty~1internal-reconcile/post",
+          "spec": "absent",
+          "code": "POST /api/v1/loyalty/internal-reconcile"
+        }
+      ],
+      "direction": "response",
+      "source_line": 2222
+    },
+    {
+      "id": "DB-110",
+      "category": "missing_endpoint",
+      "level": "basic",
+      "method": "GET",
+      "path": "/api/v1/loyalty/legacy-export",
+      "source": null,
+      "function": null,
+      "spec_pointer": "#/paths/~1api~1v1~1loyalty~1legacy-export/get",
+      "changes": [
+        {
+          "category": "missing_endpoint",
+          "spec": "GET /api/v1/loyalty/legacy-export",
+          "code": "absent"
+        }
+      ]
+    }
+  ]
+}
