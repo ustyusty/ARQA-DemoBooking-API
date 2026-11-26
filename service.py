@@ -9,12 +9,13 @@ from html import escape
 from pathlib import Path
 
 import yaml
+from demobooking import activities, bookings, guests, hotels, loyalty, packages, payments, rooms
 from fastapi import FastAPI
 from fastapi.openapi.docs import get_swagger_ui_html
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 
-from demobooking import activities, bookings, guests, hotels, invoices
-from demobooking import loyalty, packages, payments, rooms, transfers
+from demobooking import invoices
+from demobooking import transfers
 
 ROOT = Path(__file__).resolve().parent
 app = FastAPI(title='ARQA DemoBooking API — implementation', version='1.0.0',
